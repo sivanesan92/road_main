@@ -1,102 +1,120 @@
-import { Link } from "react-router-dom";
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import toast, { Toaster } from 'react-hot-toast';
 
-export default function UserDashboard() {
-  return (
-    <div className="min-h-screen bg-gray-100 p-6">
+function UserProfile() {
+    const navigate = useNavigate();
+    const [userEmail, setUserEmail] = useState('User');
+    
+    // Define the color scheme for consistency
+    const HEADER_BG = '#121c3b'; // Dark Navy from HomePage
+    const ACCENT_COLOR = 'text-blue-400';
 
-      {/* Page Title */}
-      <h1 className="text-3xl font-bold mb-6 text-gray-800">
-        User Dashboard
-      </h1>
+    useEffect(() => {
+        // Fetch user email from localStorage
+        const email = localStorage.getItem("userEmail");
+        if (email) {
+            // Display only the part before the '@' sign for a clean look
+            setUserEmail(email.split('@')[0]);
+        }
+        
+        // Optional: Check if logged in, redirect if not
+        if (localStorage.getItem("isLoggedIn") !== "true") {
+            toast.error("Please log in to view your profile.", { duration: 2000 });
+            navigate('/login');
+        }
+    }, [navigate]);
 
-      {/* Quick Actions */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
+    const handleLogout = () => {
+        // Clear all necessary local storage items
+        localStorage.removeItem("isLoggedIn");
+        localStorage.removeItem("userEmail");
+        localStorage.removeItem("userId");
+        localStorage.removeItem("isAdmin");
+        
+        toast.success('Logged out successfully.', { duration: 1500 });
+        
+        // Use a slight delay before navigating to let the toast display
+        setTimeout(() => {
+            navigate('/'); 
+        }, 1500);
+    };
 
-        <Link
-          to="/registerComplains"
-          className="bg-blue-600 text-white p-6 rounded-xl shadow hover:bg-blue-700 transition"
-        >
-          <h2 className="text-xl font-semibold mb-2">📢 Register Complaint</h2>
-          <p className="text-sm opacity-90">
-            Report road damage, street light issues, drainage problems, etc.
-          </p>
-        </Link>
+    return (
+        <div className="min-h-screen flex flex-col bg-gray-900 text-white">
+            <Toaster position="top-center" reverseOrder={false} />
 
-        <Link
-          to="/complaint-status"
-          className="bg-green-600 text-white p-6 rounded-xl shadow hover:bg-green-700 transition"
-        >
-          <h2 className="text-xl font-semibold mb-2">📄 Complaint Status</h2>
-          <p className="text-sm opacity-90">
-            Track the progress of your submitted complaints.
-          </p>
-        </Link>
+            {/* --- Project Name Header --- */}
+            <header className={`w-full p-4 md:p-6 shadow-lg flex justify-between items-center z-10`} style={{ backgroundColor: HEADER_BG }}>
+                <h1 className="text-xl md:text-2xl font-bold tracking-wider text-blue-300">
+                    Road Agent
+                </h1>
+                
+                <button 
+                    onClick={handleLogout}
+                    className="px-4 py-2 text-sm font-semibold text-red-400 border border-red-400 rounded-lg hover:bg-red-900 transition duration-200"
+                >
+                    Logout
+                </button>
+            </header>
+            
+            {/* --- Main Profile Content --- */}
+            <div className="flex-grow flex flex-col items-center justify-center p-6 space-y-10">
+                
+                {/* Welcome Message */}
+                <h2 className="text-3xl md:text-4xl font-extrabold text-center">
+                    Welcome back, <span className={ACCENT_COLOR}>{userEmail}</span>!
+                </h2>
 
-      </div>
+                {/* --- Action Cards Container --- */}
+                <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-2 gap-8">
+                    
+                    {/* Card 1: Raise Complaint */}
+                    <Link 
+                        to="/registerComplains" 
+                        className="p-8 bg-gray-800 rounded-xl shadow-2xl hover:bg-gray-700 transition duration-300 transform hover:scale-[1.03] flex flex-col items-start space-y-4 border-t-4 border-blue-500"
+                    >
+                        <svg className="w-10 h-10 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        
+                        <h3 className="text-2xl font-bold text-white">
+                            Raise a New Complaint
+                        </h3>
+                        <p className="text-gray-400 text-lg">
+                            Report a pothole, civic issue, or infrastructure problem directly to the municipal hub.
+                        </p>
+                        <span className="mt-4 text-blue-400 font-semibold flex items-center">
+                            Start Reporting Now 
+                            <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </span>
+                    </Link>
 
-      {/* Stats Section */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-10">
-
-        <div className="bg-white p-5 rounded-xl shadow">
-          <h3 className="text-sm text-gray-500">Total Complaints</h3>
-          <p className="text-3xl font-bold text-gray-800">12</p>
+                    {/* Card 2: Check Complaint Status */}
+                    <Link 
+                        to="/status" 
+                        className="p-8 bg-gray-800 rounded-xl shadow-2xl hover:bg-gray-700 transition duration-300 transform hover:scale-[1.03] flex flex-col items-start space-y-4 border-t-4 border-green-500"
+                    >
+                        <svg className="w-10 h-10 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 19V6l12-3v14H9zM9 19c-3.866 0-7-3.134-7-7s3.134-7 7-7m0 14c3.866 0 7-3.134 7-7s-3.134-7-7-7"></path></svg>
+                        
+                        <h3 className="text-2xl font-bold text-white">
+                            Check Complaint Status
+                        </h3>
+                        <p className="text-gray-400 text-lg">
+                            View the progress, updates, and resolution status of your submitted complaints.
+                        </p>
+                        <span className="mt-4 text-green-400 font-semibold flex items-center">
+                            View Status History
+                            <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </span>
+                    </Link>
+                </div>
+                
+            </div>
+            
+            {/* <footer className="p-4 text-center text-sm text-gray-500 border-t border-gray-800">
+                &copy; 2024 Infosys_CivicPulse Hub. All rights reserved.
+            </footer> */}
         </div>
-
-        <div className="bg-white p-5 rounded-xl shadow">
-          <h3 className="text-sm text-gray-500">Pending</h3>
-          <p className="text-3xl font-bold text-yellow-600">5</p>
-        </div>
-
-        <div className="bg-white p-5 rounded-xl shadow">
-          <h3 className="text-sm text-gray-500">Resolved</h3>
-          <p className="text-3xl font-bold text-green-600">7</p>
-        </div>
-
-      </div>
-
-      {/* Recent Complaints Table */}
-      <div className="bg-white rounded-xl shadow p-6">
-        <h2 className="text-xl font-semibold mb-4 text-gray-800">
-          Recent Complaints
-        </h2>
-
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left">
-            <thead className="text-gray-600 border-b">
-              <tr>
-                <th className="py-2">Complaint ID</th>
-                <th>Category</th>
-                <th>Status</th>
-                <th>Date</th>
-              </tr>
-            </thead>
-
-            <tbody>
-              <tr className="border-b">
-                <td className="py-2">CMP1021</td>
-                <td>Road Damage</td>
-                <td className="text-yellow-600 font-medium">Pending</td>
-                <td>12-Jan-2026</td>
-              </tr>
-
-              <tr className="border-b">
-                <td className="py-2">CMP1018</td>
-                <td>Street Light</td>
-                <td className="text-green-600 font-medium">Resolved</td>
-                <td>08-Jan-2026</td>
-              </tr>
-
-              <tr>
-                <td className="py-2">CMP1012</td>
-                <td>Drainage</td>
-                <td className="text-green-600 font-medium">Resolved</td>
-                <td>02-Jan-2026</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-    </div>
-  );
+    );
 }
+
+export default UserProfile;

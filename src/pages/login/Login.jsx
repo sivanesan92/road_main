@@ -10,7 +10,61 @@ function UserLogin() { // Renamed from Login to UserLogin for clarity
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
+ 
+    const handleSubmit = async (e) => {
+    e.preventDefault();
 
+    // Use toast.promise for fast, integrated loading/success/error handling
+    const promise = fetch('http://localhost:8080/api/users/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(form),
+    })
+      .then(async (response) => {
+        const text = await response.text();
+
+        if (!response.ok) {
+          // Throw an error to trigger the error toast
+          throw new Error(text || 'Invalid credentials. Please try again.');
+        }
+
+        const idMatch = text.match(/UserID:(\d+)/);
+        const userId = idMatch ? idMatch[1] : null;
+
+        if (!userId) {
+          throw new Error('Login failed: User ID not received.');
+        }
+
+        // Set Local Storage and return success message
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('userEmail', form.email);
+        localStorage.setItem('userId', userId);
+        localStorage.setItem('isAdmin', 'false');
+
+        // Delay navigation slightly to let the success toast appear
+        setTimeout(() => {
+          navigate('/user-profile');
+        }, 1000);
+
+        return 'Login Successful! Redirecting...';
+      })
+      .catch((error) => {
+        // Re-throw the error so toast.promise handles the rejection
+        throw error;
+      });
+
+    toast.promise(
+      promise,
+      {
+        loading: 'Logging in...',
+        success: (message) => message,
+        error: (error) => error.message,
+      },
+      {
+        duration: 4000,
+      }
+    );
+  };
   
   return (
     <div className="flex items-center justify-center min-h-screen bg-black p-4">
@@ -29,7 +83,7 @@ function UserLogin() { // Renamed from Login to UserLogin for clarity
           <h2 className="text-xl font-semibold text-gray-800">Sign in to report issues</h2>
         </div>
         
-        <form onSubmit={navigate('/user-profile')} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6">
           <input
             type="email"
             name="email"

@@ -26,7 +26,7 @@ function AdminLogin() {
                 localStorage.setItem("userEmail", email);
                 
                 // Delay navigation slightly to let the success toast appear
-                setTimeout(() => navigate('/admin-profile'), 1000);
+                setTimeout(() => navigate('/profile'), 1000);
 
                 return 'Admin Login Successful! Redirecting...';
             } else if (response.status === 401) {
@@ -54,7 +54,7 @@ function AdminLogin() {
     };
 
     return (
-        <div className="flex items-center justify-center min-h-screen bg-black p-4">
+        <div className="flex items-center justify-center min-h-screen bg-white p-4">
             
             <Toaster position="top-center" reverseOrder={false} />
 

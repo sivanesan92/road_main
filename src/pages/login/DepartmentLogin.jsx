@@ -57,7 +57,7 @@ const DepartmentLogin = () => {
                 localStorage.setItem('isDepartment', 'true');
 
                 setTimeout(() => {
-                    navigate('/dept-dashboard');
+                    navigate('/department-dashboard');
                 }, 1000);
 
                 return 'Login Successful! Redirecting...';
