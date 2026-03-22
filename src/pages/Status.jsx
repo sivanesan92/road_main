@@ -94,7 +94,7 @@ function Status() {
 
     const handleLogout = () => {
         localStorage.clear();
-        navigate("/login");
+        navigate("/");
     };
     
     // ⭐ NEW FUNCTION: Fetches rating status for resolved complaints in parallel

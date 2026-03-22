@@ -75,8 +75,8 @@ const RoadSegmentMap = () => {
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
 
-        {/* 🚧 SEGMENT-BASED ROAD COLOURING
-        {segments.map((s, index) => (
+         {/* 🚧 SEGMENT-BASED ROAD COLOURING */}
+        {/* {segments.map((s, index) => (
           <Polyline
             key={index}
             positions={createSegment(s.lat, s.lng)}
@@ -96,7 +96,7 @@ const RoadSegmentMap = () => {
               </div>
             </Popup>
           </Polyline>
-        ))} */}
+        ))}  */}
       </MapContainer>
 
       {/* 🧭 LEGEND */}

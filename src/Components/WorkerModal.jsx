@@ -7,7 +7,7 @@ const WorkerModal = ({ deptId, isOpen, onClose, onWorkerAdded }) => {
   const [worker, setWorker] = useState({
     name: "",
     email: "",
-    phoneNumber: "",
+    phone: "",
   });
   const [loading, setLoading] = useState(false);
 

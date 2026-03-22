@@ -17,7 +17,7 @@ import AdminProfile from "./Pages/AdminProfile";
 import DepartmentDashboard from "./Pages/DepartmentDashboard";
 import DepartmentLogin from "./pages/DepartmentLogin";
 import PrivateRoute from "./Components/PrivateRoute";
-import RoadMapPage from './Pages/RoadSegmentMap';
+import RoadMapPage from './pages/RoadMapPage';
 
 function App() {
   // useLocation is now valid as App is rendered within Router in AppWrapper
